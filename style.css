@@ -675,6 +675,19 @@ body {
     }
 }
 
+/* Five cards in the mobile apps section: centered flex rows (3+2 on wide,
+   2+2+1 on medium) so no card ever sits alone in a stretched row */
+#apps .apps-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#apps .app-card {
+    flex: 0 1 320px;
+    min-width: 280px;
+}
+
 .app-card {
     position: relative;
     background: rgba(255, 255, 255, 0.02);
