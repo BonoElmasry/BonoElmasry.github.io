@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earvo | ترجمة فورية ثنائية الاتجاه | BonoApp</title>
+
+    <!-- خطوط جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ملف التصميم الأساسي -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================================
+           تنسيقات خاصة بـ Earvo - ألوان الترجمة الصوتية (سماوي/ماجنتا)
+           ========================================================== */
+        :root {
+            --earvo-teal: #00d4ff;
+            --earvo-blue: #3b82f6;
+            --earvo-magenta: #ff006e;
+        }
+
+        .logo-text .highlight {
+            color: var(--earvo-teal) !important;
+            -webkit-text-fill-color: var(--earvo-teal) !important;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            background: var(--earvo-teal) !important;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--earvo-teal) !important;
+        }
+
+        /* ==========================================================
+           أنيميشن الموجة الصوتية (Equalizer)
+           ========================================================== */
+        .eq-container {
+            position: relative;
+            width: 220px;
+            height: 160px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .eq-bar {
+            width: 14px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, var(--earvo-teal), var(--earvo-magenta));
+            box-shadow: 0 0 18px rgba(0, 212, 255, 0.5);
+            animation: eq-bounce 1.4s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(1) { height: 40px;  animation-delay: 0s; }
+        .eq-bar:nth-child(2) { height: 80px;  animation-delay: 0.15s; }
+        .eq-bar:nth-child(3) { height: 120px; animation-delay: 0.3s; background: linear-gradient(180deg, var(--earvo-magenta), var(--earvo-blue)); }
+        .eq-bar:nth-child(4) { height: 150px; animation-delay: 0.45s; }
+        .eq-bar:nth-child(5) { height: 120px; animation-delay: 0.6s; background: linear-gradient(180deg, var(--earvo-magenta), var(--earvo-blue)); }
+        .eq-bar:nth-child(6) { height: 80px;  animation-delay: 0.75s; }
+        .eq-bar:nth-child(7) { height: 40px;  animation-delay: 0.9s; }
+
+        @keyframes eq-bounce {
+            0%, 100% { transform: scaleY(0.4); opacity: 0.7; }
+            50%      { transform: scaleY(1);   opacity: 1; }
+        }
+
+        /* ==========================================================
+           الأسئلة الشائعة
+           ========================================================== */
+        .faq-list {
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+        .faq-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .faq-item:hover {
+            background: rgba(255,255,255,0.06);
+        }
+        .faq-item.active {
+            border-color: var(--earvo-teal);
+        }
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-top: 1rem;
+        }
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- === ANIMATED BACKGROUND === -->
+    <div class="animated-bg"></div>
+    <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- === NAVBAR === -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">
+                    <!-- أيقونة مؤقتة: موجة صوتية - تُستبدل بأيقونة Earvo الرسمية -->
+                    <span style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #0d1333, #16213e); display: flex; align-items: center; justify-content: center; border: 2px solid rgba(0, 212, 255, 0.5); box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="9" width="2.4" height="6" rx="1.2" fill="#00d4ff"/>
+                            <rect x="7.3" y="6" width="2.4" height="12" rx="1.2" fill="#3b82f6"/>
+                            <rect x="11.6" y="3" width="2.4" height="18" rx="1.2" fill="#ff006e"/>
+                            <rect x="15.9" y="7" width="2.4" height="10" rx="1.2" fill="#3b82f6"/>
+                            <rect x="20.2" y="10" width="2.4" height="4" rx="1.2" fill="#00d4ff"/>
+                        </svg>
+                    </span>
+                </span>
+                <span class="logo-text">Ear<span class="highlight">vo</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="#features" class="nav-link">المميزات</a></li>
+                <li><a href="#how" class="nav-link">كيف يعمل</a></li>
+                <li><a href="#faq" class="nav-link">أسئلة</a></li>
+            </ul>
+            <div class="hamburger" aria-label="القائمة" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- === HERO SECTION === -->
+    <header class="hero" id="home">
+        <div class="hero-wrapper" style="grid-template-columns: 1fr; text-align: center;">
+            <div class="hero-content">
+
+                <!-- Equalizer Animation -->
+                <div class="eq-container" aria-hidden="true">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+
+                <h1 class="main-title" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+                    اتكلموا بلغتين… <span style="color: #00d4ff;">وافهموا بعض فورًا</span>
+                </h1>
+
+                <p class="hero-description" style="max-width: 800px; margin: 1.5rem auto; font-size: 1.2rem;">
+                    Earvo تطبيق <strong>ترجمة فورية ثنائية الاتجاه</strong>: سماعة لكل شخص، وكل واحد يتكلم بلغته. ترجمة <strong>دقيقة ولحظية</strong> بأصوات <strong>طبيعية قريبة من صوت الإنسان</strong>، وتدعم <strong>٢٠ لغة</strong> والمزيد في الطريق.
+                </p>
+
+                <!-- أزرار التحميل -->
+                <div class="cta-buttons" style="justify-content: center; margin-top: 2.5rem; gap: 1.5rem;">
+                    <div class="btn btn-secondary" style="cursor: not-allowed; opacity: 0.6; border-color: var(--text-muted); color: var(--text-muted);">
+                        <span class="btn-text">قريبًا على Google Play</span>
+                        <span class="btn-icon"><i class="fab fa-google-play"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- === SECTION: المميزات === -->
+    <section class="skills-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ليه Earvo مختلف؟</h2>
+                <p class="section-subtitle">ترجمة حية مصممة للمحادثات الحقيقية وجهًا لوجه</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card" style="border-top: 3px solid #00d4ff;">
+                    <div class="skill-icon" style="color: #00d4ff;"><i class="fas fa-headphones"></i></div>
+                    <h3>سماعة لكل شخص</h3>
+                    <p>كل طرف في المحادثة يلبس سماعته، ويتكلم بلغته <strong>براحته</strong>. الترجمة توصل للطرف التاني بلغته هو، والعكس. محادثة ثنائية الاتجاه طبيعية من غير ما حد يستنى.</p>
+                </div>
+
+                <div class="skill-card" style="border-top: 3px solid #3b82f6;">
+                    <div class="skill-icon" style="color: #3b82f6;"><i class="fas fa-bolt"></i></div>
+                    <h3>ترجمة لحظية ودقيقة</h3>
+                    <p>الترجمة بتحصل <strong>في نفس اللحظة</strong> اللي بتتكلم فيها، بدقة عالية بتحافظ على المعنى، فالحوار يجري بشكل طبيعي من غير توقفات محرجة.</p>
+                </div>
+
+                <div class="skill-card" style="border-top: 3px solid #ff006e;">
+                    <div class="skill-icon" style="color: #ff006e;"><i class="fas fa-comment-dots"></i></div>
+                    <h3>أصوات طبيعية</h3>
+                    <p>مش صوت روبوت. الترجمة الصوتية بتطلع <strong>بأصوات بشرية طبيعية</strong> ونبرة مريحة، عشان المحادثة تفضل إنسانية حتى وهي مترجمة.</p>
+                </div>
+
+                <div class="skill-card" style="border-top: 3px solid #8b5cf6;">
+                    <div class="skill-icon" style="color: #8b5cf6;"><i class="fas fa-globe"></i></div>
+                    <h3>٢٠ لغة… والمزيد قريبًا</h3>
+                    <p>يدعم <strong>٢٠ لغة</strong> من أكثر لغات العالم استخدامًا، وقايمة اللغات بتكبر مع كل تحديث.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === SECTION: كيف يعمل === -->
+    <section class="skills-section" id="how" style="background: rgba(0, 212, 255, 0.03);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">كيف يعمل؟</h2>
+                <p class="section-subtitle">تلات خطوات وتبدأوا تتكلموا</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card" style="border-top: 3px solid #00d4ff;">
+                    <div class="skill-icon" style="color: #00d4ff;"><i class="fas fa-mobile-screen"></i></div>
+                    <h3>١. افتح التطبيق</h3>
+                    <p>شغّل Earvo واختاروا اللغتين: لغتك إنت ولغة الشخص اللي قدامك.</p>
+                </div>
+
+                <div class="skill-card" style="border-top: 3px solid #3b82f6;">
+                    <div class="skill-icon" style="color: #3b82f6;"><i class="fas fa-ear-listen"></i></div>
+                    <h3>٢. سماعة لكل واحد</h3>
+                    <p>كل طرف يلبس سماعة. دي طريقة Earvo في إن المحادثة تبقى ثنائية الاتجاه وحقيقية.</p>
+                </div>
+
+                <div class="skill-card" style="border-top: 3px solid #ff006e;">
+                    <div class="skill-icon" style="color: #ff006e;"><i class="fas fa-comments"></i></div>
+                    <h3>٣. اتكلموا بحرية</h3>
+                    <p>اتكلم بلغتك، والطرف التاني يسمع الترجمة بلغته فورًا بصوت طبيعي، ويرد بنفس الطريقة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === SECTION: الأسئلة الشائعة === -->
+    <section class="skills-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">الأسئلة الشائعة</h2>
+                <p class="section-subtitle">كل ما تريد معرفته عن Earvo</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        إمتى ينزل التطبيق؟
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Earvo <strong>قريبًا على Google Play</strong>. تابع الموقع وصفحات المطور عشان تعرف أول ما ينزل.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        كام لغة بيدعم؟
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">التطبيق يدعم <strong>٢٠ لغة</strong> حاليًا، ولغات جديدة بتتضاف مع كل تحديث.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ليه سماعة لكل شخص؟
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">عشان المحادثة تبقى <strong>ثنائية الاتجاه</strong> وطبيعية: كل واحد يتكلم بلغته ويسمع الترجمة في سماعته بلغته هو، في نفس الوقت، من غير ما تعدوا التليفون بينكم.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        الترجمة بجد فورية؟
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">نعم. الترجمة <strong>لحظية ودقيقة</strong> وبتوصل بأصوات <strong>طبيعية</strong> قريبة من صوت الإنسان، مش صوت آلي.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === FOOTER === -->
+    <footer class="footer" style="margin-top: 0;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 style="color: #00d4ff;">Earvo</h3>
+                    <p>ترجمة فورية ثنائية الاتجاه: سماعة لكل شخص.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#how">كيف يعمل</a></li>
+                        <li><a href="#faq">الأسئلة الشائعة</a></li>
+                        <li><a href="index.html">العودة للموقع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تابع المطور</h3>
+                    <div class="social-links">
+                        <a href="https://facebook.com/bonoelmasry" target="_blank" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.linkedin.com/in/mahmoud-khalil-editor" target="_blank" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://wa.me/201020251207" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.youtube.com/@Bono_Elmasry" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 محمود حسين (بونو المصري). جميع الحقوق محفوظة. | صُنع بـ ❤️ و 🎧</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // تفعيل الأسئلة الشائعة (Accordion)
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // تفعيل الهامبرغر
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
